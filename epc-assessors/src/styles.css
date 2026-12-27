@@ -1,0 +1,99 @@
+@import "tailwindcss" source("./");
+
+@font-face { font-family: "Archivo"; font-weight: 600; font-display: swap; src: url("/fonts/archivo-600.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 700; font-display: swap; src: url("/fonts/archivo-700.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 800; font-display: swap; src: url("/fonts/archivo-800.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("/fonts/source-sans-3-400.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: swap; src: url("/fonts/source-sans-3-600.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 700; font-display: swap; src: url("/fonts/source-sans-3-700.woff2") format("woff2"); }
+
+/* Brand colours: change them here and the whole site follows. */
+:root {
+  --background: oklch(97.5% .012 100);
+  --foreground: oklch(25% .035 165);
+  --card: oklch(100% 0 0);
+  --primary: oklch(40% .08 158);
+  --primary-foreground: oklch(99% .005 150);
+  --primary-strong: oklch(32% .065 160);
+  --secondary: oklch(94.5% .03 125);
+  --secondary-foreground: oklch(32% .065 160);
+  --muted: oklch(94.5% .014 100);
+  --muted-foreground: oklch(44% .025 165);
+  --destructive: oklch(52% .2 27);
+  --border: oklch(88.5% .018 110);
+  --input: oklch(83% .02 120);
+  --ink: oklch(26% .045 175);
+  --ink-foreground: oklch(97.5% .012 100);
+  --gold: oklch(84% .14 95);
+  --gold-foreground: oklch(27% .05 150);
+  --lime: oklch(87% .11 120);
+  --epc-a: oklch(46% .1 155);
+  --epc-b: oklch(66% .14 140);
+  --epc-c: oklch(80% .14 120);
+  --epc-d: oklch(86% .14 95);
+  --epc-e: oklch(76% .13 65);
+  --epc-f: oklch(66% .14 45);
+  --epc-g: oklch(50% .14 28);
+}
+
+@theme inline {
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --radius-md: .375rem;
+  --radius-lg: .5rem;
+  --radius-xl: .75rem;
+  --shadow-card: 0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent), 0 12px 32px -16px color-mix(in oklab, var(--ink) 22%, transparent);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--primary-strong);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-lime: var(--lime);
+  --color-epc-a: var(--epc-a);
+  --color-epc-b: var(--epc-b);
+  --color-epc-c: var(--epc-c);
+  --color-epc-d: var(--epc-d);
+  --color-epc-e: var(--epc-e);
+  --color-epc-f: var(--epc-f);
+  --color-epc-g: var(--epc-g);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -.025em; }
+  summary::-webkit-details-marker { display: none; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .bg-ink :focus-visible { outline-color: var(--lime); }
+  [tabindex="-1"]:focus { outline: none; }
+}
+
+@layer components {
+  .container-page { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .eyebrow { letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; font-weight: 700; }
+  .epc-line { height: 3px; background-image: linear-gradient(90deg, var(--epc-a), var(--epc-b), var(--epc-c), var(--epc-d), var(--epc-e), var(--epc-f), var(--epc-g)); }
+  .epc-arrow { clip-path: polygon(0 0, calc(100% - .9rem) 0, 100% 50%, calc(100% - .9rem) 100%, 0 100%); }
+  .chip { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: .375rem; background: var(--card); color: var(--muted-foreground); padding: .4rem .8rem; font-size: .95rem; transition: color .15s, border-color .15s, background-color .15s; }
+  .chip:hover { color: var(--secondary-foreground); border-color: var(--primary); background: var(--secondary); }
+  .btn { @apply inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-primary-strong disabled:pointer-events-none disabled:opacity-50; }
+  .btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-md border border-input bg-card px-4 font-semibold transition-colors hover:border-primary hover:bg-secondary; }
+  .field { @apply block w-full rounded-md border border-input bg-card px-3 shadow-xs placeholder:text-muted-foreground; }
+  .field[aria-invalid="true"] { border-color: var(--destructive); }
+  .error { @apply mt-1.5 text-sm font-semibold text-destructive; }
+  .link { @apply font-semibold text-primary hover:underline; }
+  .choice { @apply rounded-md border border-input bg-card px-3.5 py-2.5 text-left font-semibold transition-colors hover:border-primary; }
+  .choice[aria-pressed="true"] { @apply border-primary bg-primary text-primary-foreground; }
+}

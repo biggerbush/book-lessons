@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "epc-assessors",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  // Quote requests and assessor applications are saved here.
+  // No database_id on purpose: Cloudflare creates the database on the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "epc-assessors" }],
+  "observability": { "enabled": true }
+}

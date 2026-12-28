@@ -1,0 +1,48 @@
+name: SEO copy
+run-name: "SEO copy: ${{ inputs.only || 'all new books' }}"
+
+# Writes the website's written summary + FAQ for each published book into
+# site/seo-copy.json. The website (visualgrowth-app) copies that file into
+# web-visualgrowth-web/src/seo.copy.json at build time.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Comma-separated book ids (blank = every published book without copy yet)
+        required: false
+        type: string
+      skip:
+        description: Comma-separated book ids to leave alone
+        required: false
+        type: string
+      force:
+        description: Rewrite books that already have copy
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-copy
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install anthropic
+      - name: Write copy
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+        run: |
+          git config user.name "book-engine"; git config user.email "book-engine@users.noreply.github.com"
+          python -m engine.seo_copy --only "${{ inputs.only }}" --skip "${{ inputs.skip }}" ${{ inputs.force && '--force' || '' }} --workers 4 --commit

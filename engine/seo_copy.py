@@ -97,7 +97,7 @@ def write_one(book: dict, usage: dict) -> dict:
     last = []
     for attempt in range(2):
         prompt = user if not last else user + "\n\nYour previous answer had problems: " + "; ".join(last) + ". Fix them."
-        c = parse(llm.ask(SYSTEM, prompt, max_tokens=4000, label=f"seo copy {book['id']}"))
+        c = parse(llm.ask(SYSTEM, prompt, max_tokens=12000, label=f"seo copy {book['id']}"))
         last = check(c)
         if not last:
             break
